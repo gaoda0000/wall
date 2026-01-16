@@ -1,0 +1,9 @@
+name = "campus-wall" 
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+
+[[d1_databases]]
+binding = "DB" 
+database_name = "campus-wall-db" 
+database_id = "21729d26-592c-4d17-a24c-cb6a933ba3ea"  
+account_id = "3f03fe24f3e3f433a8ba3bd6d558ae27"  
