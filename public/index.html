@@ -2,20 +2,238 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>XX 高中校园墙</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>易县中学 校园墙</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 顶部导航栏 */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* 投稿区域 */
+        .post-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .post-section h2 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #3498db;
+            padding-left: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        /* 帖子展示区域 */
+        .posts-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .post-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .post-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .post-title {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            margin-bottom: 0.8rem;
+        }
+
+        .post-content {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .post-time {
+            font-size: 0.9rem;
+            color: #999;
+            text-align: right;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .posts-section {
+                grid-template-columns: 1fr;
+            }
+
+            .post-section {
+                padding: 1.5rem;
+            }
+        }
+
+        /* 底部信息 */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #999;
+            margin-top: 3rem;
+        }
+    </style>
 </head>
 <body>
+    <header>
+        <h1>易县中学 校园墙</h1>
+        <p>分享校园点滴，传递同窗温暖</p>
+    </header>
+
     <div class="container">
-        <h1>保定 XX 高中校园墙</h1>
-        <!-- 发帖表单 -->
-        <div class="post-form">
-            <textarea id="content" placeholder="说点什么（匿名发布）..." required></textarea>
-            <button onclick="submitPost()">发布</button>
-        </div>
-        <!-- 帖子列表 -->
-        <div id="posts-list" class="posts-list"></div>
+        <!-- 投稿区域 -->
+        <section class="post-section">
+            <h2>我要投稿</h2>
+            <div class="form-group">
+                <label for="post-title">标题（选填）</label>
+                <input type="text" id="post-title" placeholder="给你的帖子起个标题吧~">
+            </div>
+            <div class="form-group">
+                <label for="post-content">内容（必填）</label>
+                <textarea id="post-content" placeholder="分享你的校园趣事、求助、祝福..."></textarea>
+            </div>
+            <button onclick="addPost()">发布帖子</button>
+        </section>
+
+        <!-- 帖子展示区域 -->
+        <h2 style="margin-bottom: 1rem; color: #2c3e50;">最新帖子</h2>
+        <section class="posts-section" id="posts-container">
+            <!-- 示例帖子 -->
+            <div class="post-card">
+                <h3 class="post-title">寻物启事</h3>
+                <p class="post-content">今天上午在操场捡到一个黑色书包，里面有高一必修一数学课本，失主请联系高一（3）班小明。</p>
+                <p class="post-time">2026-01-17 10:30</p>
+            </div>
+            <div class="post-card">
+                <h3 class="post-title">校园活动征集</h3>
+                <p class="post-content">下周想组织一场篮球友谊赛，有没有同学想参加的？评论区报名~</p>
+                <p class="post-time">2026-01-17 09:15</p>
+            </div>
+        </section>
     </div>
-    <script src="script.js"></script>
+
+    <footer>
+        <p>© 2026 易县中学校园墙 - 仅供校内交流使用</p>
+    </footer>
+
+    <script>
+        // 发布帖子功能
+        function addPost() {
+            const title = document.getElementById('post-title').value || "无题";
+            const content = document.getElementById('post-content').value.trim();
+            const container = document.getElementById('posts-container');
+
+            if (!content) {
+                alert("请填写帖子内容哦~");
+                return;
+            }
+
+            // 获取当前时间
+            const now = new Date();
+            const timeStr = now.getFullYear() + "-" + 
+                            String(now.getMonth() + 1).padStart(2, "0") + "-" + 
+                            String(now.getDate()).padStart(2, "0") + " " + 
+                            String(now.getHours()).padStart(2, "0") + ":" + 
+                            String(now.getMinutes()).padStart(2, "0");
+
+            // 创建帖子卡片
+            const postCard = document.createElement('div');
+            postCard.className = "post-card";
+            postCard.innerHTML = `
+                <h3 class="post-title">${title}</h3>
+                <p class="post-content">${content}</p>
+                <p class="post-time">${timeStr}</p>
+            `;
+
+            // 添加到最前面
+            container.insertBefore(postCard, container.firstChild);
+
+            // 清空输入框
+            document.getElementById('post-title').value = "";
+            document.getElementById('post-content').value = "";
+
+            alert("帖子发布成功！");
+        }
+    </script>
 </body>
 </html>
