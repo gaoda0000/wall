@@ -5,81 +5,71 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>保定XX高中校园墙</title>
     <style>
-        /* 全局样式重置与基础设置 */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: "Inter", "Microsoft YaHei", sans-serif;
-        }
-
-        :root {
-            --primary: #4361ee; /* 主色调：蓝色（校园感+清新） */
-            --secondary: #f72585; /* 辅助色：粉色（活跃氛围） */
-            --light-bg: #f8f9fa; /* 背景色 */
-            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* 卡片阴影 */
-            --border-radius: 12px; /* 统一圆角 */
+            font-family: "Microsoft YaHei", sans-serif;
         }
 
         body {
-            background-color: var(--light-bg);
+            background-color: #f8f9fa;
             color: #333;
             line-height: 1.6;
-            padding-bottom: 4rem;
+            padding-bottom: 3rem;
         }
 
         /* 顶部标题区 */
         .header {
-            background: linear-gradient(135deg, var(--primary), #3a0ca3);
+            background: linear-gradient(135deg, #4361ee, #3a0ca3);
             color: white;
-            padding: 2rem 1rem;
+            padding: 1.8rem 1rem;
             text-align: center;
             margin-bottom: 2rem;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
 
         .header h1 {
-            font-size: 2rem;
+            font-size: 1.8rem;
             margin-bottom: 0.5rem;
-            letter-spacing: 1px;
         }
 
         .header p {
-            font-size: 1rem;
+            font-size: 0.95rem;
             opacity: 0.9;
         }
 
-        /* 容器：控制页面宽度与居中 */
+        /* 容器 */
         .container {
-            max-width: 1100px;
+            max-width: 1000px;
             margin: 0 auto;
             padding: 0 1rem;
         }
 
-        /* 投稿表单区域 */
+        /* 投稿表单 */
         .post-form {
             background: white;
-            padding: 1.8rem;
-            border-radius: var(--border-radius);
-            box-shadow: var(--card-shadow);
-            margin-bottom: 2.5rem;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
         }
 
         .post-form h2 {
-            color: var(--primary);
-            margin-bottom: 1.5rem;
-            font-size: 1.3rem;
-            border-left: 4px solid var(--primary);
+            color: #4361ee;
+            margin-bottom: 1.2rem;
+            font-size: 1.2rem;
+            border-left: 3px solid #4361ee;
             padding-left: 0.8rem;
         }
 
         .form-group {
-            margin-bottom: 1.2rem;
+            margin-bottom: 1rem;
         }
 
         .form-group label {
             display: block;
-            margin-bottom: 0.6rem;
+            margin-bottom: 0.5rem;
             color: #555;
             font-weight: 500;
         }
@@ -87,156 +77,102 @@
         .form-group input,
         .form-group textarea {
             width: 100%;
-            padding: 0.9rem 1rem;
+            padding: 0.8rem;
             border: 1px solid #e1e4e8;
-            border-radius: 8px;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+            border-radius: 6px;
+            font-size: 0.95rem;
         }
 
         .form-group textarea {
-            min-height: 140px;
+            min-height: 120px;
             resize: vertical;
-            line-height: 1.8;
         }
 
         .submit-btn {
-            background-color: var(--primary);
+            background-color: #4361ee;
             color: white;
             border: none;
             width: 100%;
-            padding: 1rem;
-            border-radius: 8px;
-            font-size: 1.05rem;
-            font-weight: 500;
+            padding: 0.9rem;
+            border-radius: 6px;
+            font-size: 1rem;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: background 0.3s;
         }
 
         .submit-btn:hover {
             background-color: #3a56d4;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.2);
         }
 
-        /* 帖子展示区域 */
+        /* 帖子展示区 */
         .posts-area h2 {
             color: #333;
-            margin-bottom: 1.5rem;
-            font-size: 1.3rem;
-            display: flex;
-            align-items: center;
-        }
-
-        .posts-area h2::before {
-            content: "";
-            display: inline-block;
-            width: 8px;
-            height: 20px;
-            background-color: var(--secondary);
-            margin-right: 0.6rem;
-            border-radius: 2px;
+            margin-bottom: 1.2rem;
+            font-size: 1.2rem;
         }
 
         .posts-container {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.2rem;
         }
 
-        /* 帖子卡片样式 */
         .post-card {
             background: white;
-            border-radius: var(--border-radius);
-            padding: 1.5rem;
-            box-shadow: var(--card-shadow);
-            transition: transform 0.3s ease;
-            position: relative;
-            border-top: 3px solid var(--primary);
-        }
-
-        .post-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            padding: 1.2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border-top: 2px solid #4361ee;
         }
 
         .post-nickname {
-            color: var(--primary);
-            font-weight: 500;
-            font-size: 0.95rem;
+            color: #4361ee;
+            font-size: 0.9rem;
             margin-bottom: 0.5rem;
         }
 
         .post-content {
             color: #444;
-            line-height: 1.8;
-            margin: 0.8rem 0 1.2rem;
-            font-size: 1rem;
-            white-space: pre-wrap; /* 保留换行符，适配多行内容 */
+            margin: 0.8rem 0;
+            font-size: 0.95rem;
+            white-space: pre-wrap;
         }
 
         .post-time {
             color: #888;
             font-size: 0.85rem;
             text-align: right;
-            opacity: 0.8;
         }
 
-        /* 响应式适配：手机端优化 */
-        @media (max-width: 768px) {
-            .posts-container {
-                grid-template-columns: 1fr; /* 手机端单列展示 */
-            }
-
-            .header h1 {
-                font-size: 1.7rem;
-            }
-
-            .post-form,
-            .post-card {
-                padding: 1.2rem;
-            }
-        }
-
-        /* 空状态提示（没有帖子时显示） */
+        /* 空状态 */
         .empty-tip {
             text-align: center;
-            padding: 3rem 1rem;
+            padding: 2rem 1rem;
             color: #888;
-            font-size: 1.1rem;
+            font-size: 1rem;
         }
 
-        .empty-tip::after {
-            content: "💬";
-            display: block;
-            font-size: 2.5rem;
-            margin-top: 1rem;
-            opacity: 0.5;
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .posts-container {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- 顶部标题区 -->
     <div class="header">
         <h1>保定XX高中校园墙</h1>
         <p>说点什么(匿名发布)...</p>
     </div>
 
-    <!-- 主内容容器 -->
     <div class="container">
         <!-- 投稿表单 -->
         <div class="post-form">
             <h2>发布新内容</h2>
             <div class="form-group">
                 <label for="nickname">昵称（选填，默认“匿名”）</label>
-                <input type="text" id="nickname" placeholder="输入你的昵称...">
+                <input type="text" id="nickname" placeholder="你的昵称~">
             </div>
             <div class="form-group">
                 <label for="content">内容（必填）</label>
@@ -245,101 +181,79 @@
             <button class="submit-btn" onclick="publishPost()">发布</button>
         </div>
 
-        <!-- 帖子展示区 -->
+        <!-- 帖子展示 -->
         <div class="posts-area">
             <h2>最新内容</h2>
             <div class="posts-container" id="postsContainer">
-                <!-- 帖子将通过JS动态加载 -->
+                <!-- 动态加载帖子 -->
             </div>
         </div>
     </div>
 
     <script>
-        // 1. 配置：替换为你的 Pages 域名（如 https://xxx.pages.dev）
+        // 1. 替换为你的 Pages 域名（如 https://campus-wall.pages.dev）
         const PAGES_DOMAIN = "https://你的Pages域名.pages.dev";
 
-        // 2. 页面加载时自动拉取历史帖子
+        // 2. 页面加载时拉取历史帖子（适配现有 /api/getPosts 接口）
         window.onload = async function () {
             await loadPosts();
         };
 
-        // 3. 拉取D1数据库中的帖子并渲染
+        // 3. 拉取帖子（调用 getPosts.js 接口）
         async function loadPosts() {
             const postsContainer = document.getElementById("postsContainer");
             try {
-                // 调用 Pages Functions 的 /get-posts 接口
-                const response = await fetch(`${PAGES_DOMAIN}/get-posts`);
+                const response = await fetch(`${PAGES_DOMAIN}/api/getPosts`);
                 const posts = await response.json();
 
-                // 处理“无帖子”的情况
                 if (posts.length === 0) {
-                    postsContainer.innerHTML = `
-                        <div class="empty-tip">
-                            还没有内容哦～快来发布第一条帖子吧！
-                        </div>
-                    `;
+                    postsContainer.innerHTML = '<div class="empty-tip">还没有内容，快来发布第一条吧～</div>';
                     return;
                 }
 
-                // 渲染帖子列表（按时间倒序，最新的在前面）
                 postsContainer.innerHTML = "";
                 posts.forEach(post => {
-                    const postCard = document.createElement("div");
-                    postCard.className = "post-card";
-                    postCard.innerHTML = `
+                    const card = document.createElement("div");
+                    card.className = "post-card";
+                    card.innerHTML = `
                         <div class="post-nickname">${post.nickname || "匿名"}</div>
                         <div class="post-content">${post.content}</div>
                         <div class="post-time">${post.time}</div>
                     `;
-                    postsContainer.appendChild(postCard);
+                    postsContainer.appendChild(card);
                 });
-            } catch (error) {
-                postsContainer.innerHTML = `
-                    <div class="empty-tip">
-                        加载失败，请刷新页面重试～
-                    </div>
-                `;
-                console.error("加载帖子出错：", error);
+            } catch (err) {
+                postsContainer.innerHTML = '<div class="empty-tip">加载失败，请刷新重试～</div>';
             }
         }
 
-        // 4. 发布帖子到D1数据库
+        // 4. 发布帖子（调用 submit.js 接口）
         async function publishPost() {
             const nickname = document.getElementById("nickname").value || "匿名";
             const content = document.getElementById("content").value.trim();
 
-            // 验证内容不为空
             if (!content) {
-                alert("请输入要发布的内容哦～");
+                alert("请输入内容哦～");
                 return;
             }
 
-            // 生成当前时间（格式：2026/01/17 11:14:43）
+            // 生成与原始格式一致的时间
             const now = new Date();
             const timeStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, "0")}/${String(now.getDate()).padStart(2, "0")} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
 
             try {
-                // 调用 Pages Functions 的 /add-post 接口
-                await fetch(`${PAGES_DOMAIN}/add-post`, {
+                await fetch(`${PAGES_DOMAIN}/api/submit`, {
                     method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        nickname: nickname,
-                        content: content,
-                        time: timeStr
-                    })
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ nickname, content, time: timeStr })
                 });
 
-                // 发布成功后的操作
                 alert("发布成功！");
-                document.getElementById("nickname").value = ""; // 清空昵称输入框
-                document.getElementById("content").value = ""; // 清空内容输入框
-                await loadPosts(); // 重新加载帖子列表
-            } catch (error) {
+                document.getElementById("nickname").value = "";
+                document.getElementById("content").value = "";
+                await loadPosts();
+            } catch (err) {
                 alert("发布失败，请重试～");
-                console.error("发布帖子出错：", error);
             }
         }
     </script>
