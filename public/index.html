@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>易县中学 校园墙</title>
+    <title>保定 XX 高中校园墙</title>
     <style>
         * {
             margin: 0;
@@ -117,6 +117,12 @@
             transform: translateY(-5px);
         }
 
+        .post-nickname {
+            font-size: 0.9rem;
+            color: #3498db;
+            margin-bottom: 0.5rem;
+        }
+
         .post-title {
             font-size: 1.2rem;
             color: #2c3e50;
@@ -156,7 +162,7 @@
 </head>
 <body>
     <header>
-        <h1>易县中学 校园墙</h1>
+        <h1>保定 XX 高中校园墙</h1>
         <p>分享校园点滴，传递同窗温暖</p>
     </header>
 
@@ -164,6 +170,10 @@
         <!-- 投稿区域 -->
         <section class="post-section">
             <h2>我要投稿</h2>
+            <div class="form-group">
+                <label for="post-nickname">昵称（选填，默认“匿名”）</label>
+                <input type="text" id="post-nickname" placeholder="你的昵称~">
+            </div>
             <div class="form-group">
                 <label for="post-title">标题（选填）</label>
                 <input type="text" id="post-title" placeholder="给你的帖子起个标题吧~">
@@ -178,37 +188,58 @@
         <!-- 帖子展示区域 -->
         <h2 style="margin-bottom: 1rem; color: #2c3e50;">最新帖子</h2>
         <section class="posts-section" id="posts-container">
-            <!-- 示例帖子 -->
-            <div class="post-card">
-                <h3 class="post-title">寻物启事</h3>
-                <p class="post-content">今天上午在操场捡到一个黑色书包，里面有高一必修一数学课本，失主请联系高一（3）班小明。</p>
-                <p class="post-time">2026-01-17 10:30</p>
-            </div>
-            <div class="post-card">
-                <h3 class="post-title">校园活动征集</h3>
-                <p class="post-content">下周想组织一场篮球友谊赛，有没有同学想参加的？评论区报名~</p>
-                <p class="post-time">2026-01-17 09:15</p>
-            </div>
+            <!-- 页面加载后会自动从 D1 拉取帖子 -->
         </section>
     </div>
 
     <footer>
-        <p>© 2026 易县中学校园墙 - 仅供校内交流使用</p>
+        <p>© 2026 保定 XX 高中校园墙 - 仅供校内交流使用</p>
     </footer>
 
     <script>
-        // 发布帖子功能
-        function addPost() {
-            const title = document.getElementById('post-title').value || "无题";
-            const content = document.getElementById('post-content').value.trim();
-            const container = document.getElementById('posts-container');
+        // 替换成你的 Cloudflare Workers 域名
+        const WORKERS_URL = "https://你的Workers域名.workers.dev";
+
+        // 页面加载时拉取 D1 中的帖子
+        window.onload = async function() {
+            await fetchPosts();
+        };
+
+        // 从 D1 拉取帖子并渲染（兼容旧表结构）
+        async function fetchPosts() {
+            const container = document.getElementById("posts-container");
+            try {
+                const res = await fetch(`${WORKERS_URL}/get-posts`);
+                const posts = await res.json();
+                container.innerHTML = "";
+                posts.forEach(post => {
+                    const postCard = document.createElement("div");
+                    postCard.className = "post-card";
+                    postCard.innerHTML = `
+                        <p class="post-nickname">${post.nickname || "匿名"}</p>
+                        <h3 class="post-title">${post.title || "无题"}</h3>
+                        <p class="post-content">${post.content}</p>
+                        <p class="post-time">${post.time}</p>
+                    `;
+                    container.appendChild(postCard);
+                });
+            } catch (err) {
+                alert("加载帖子失败，请稍后再试");
+            }
+        }
+
+        // 发布帖子到 D1（兼容旧表结构）
+        async function addPost() {
+            const nickname = document.getElementById("post-nickname").value || "匿名";
+            const title = document.getElementById("post-title").value || "无题";
+            const content = document.getElementById("post-content").value.trim();
 
             if (!content) {
                 alert("请填写帖子内容哦~");
                 return;
             }
 
-            // 获取当前时间
+            // 生成当前时间
             const now = new Date();
             const timeStr = now.getFullYear() + "-" + 
                             String(now.getMonth() + 1).padStart(2, "0") + "-" + 
@@ -216,23 +247,23 @@
                             String(now.getHours()).padStart(2, "0") + ":" + 
                             String(now.getMinutes()).padStart(2, "0");
 
-            // 创建帖子卡片
-            const postCard = document.createElement('div');
-            postCard.className = "post-card";
-            postCard.innerHTML = `
-                <h3 class="post-title">${title}</h3>
-                <p class="post-content">${content}</p>
-                <p class="post-time">${timeStr}</p>
-            `;
-
-            // 添加到最前面
-            container.insertBefore(postCard, container.firstChild);
-
-            // 清空输入框
-            document.getElementById('post-title').value = "";
-            document.getElementById('post-content').value = "";
-
-            alert("帖子发布成功！");
+            try {
+                // 调用 Workers 接口（传nickname字段，兼容旧表）
+                await fetch(`${WORKERS_URL}/add-post`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ nickname, title, content, time: timeStr })
+                });
+                alert("帖子发布成功！");
+                // 清空输入框
+                document.getElementById("post-nickname").value = "";
+                document.getElementById("post-title").value = "";
+                document.getElementById("post-content").value = "";
+                // 重新拉取帖子
+                await fetchPosts();
+            } catch (err) {
+                alert("发布失败，请稍后再试");
+            }
         }
     </script>
 </body>
